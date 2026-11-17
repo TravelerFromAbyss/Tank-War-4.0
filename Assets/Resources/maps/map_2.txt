@@ -1,0 +1,30 @@
+Jungle: 2
+#######################################
+#                                     #
+#  ssss         sssssssss    sssssss  #
+#  ssss          bbbbb        ssssss  #
+#  sssss            bbbbbbb ssssss    #
+#  sssss       rrrrrr          sssss  #
+#                             sss     #
+#             ssssssssss            2 #
+#        r     ssssssss    bbbbbbbbbb #
+#       rrrrr                         #
+#        r          rrrr              #
+#        rr        rr        ssss     #
+#          r      r                   #
+# ssssss    r    r    sssssssssssss   #
+# ssssssss   rrrrssssssssssssssssss   #
+#   ssssss      bb    ssssssssss      #
+#  ssssss        bb       sssssss     #
+#            sssssbb         ssss     #
+#       ss  ss  sssbb   ssssssss      #
+#        ssss   ssssbb      ssssssss  #
+#         sss    sss bb               #
+# 1         ss        bb              #
+# sssssssssss                         #
+#    bbbbbbbbbbb       ssssssssss     #
+# sssss  sssbbbbssssssssssssss        #
+#sssssss sss  rrrrrrrrrssssssssssss   #
+#ssssssssssssssssssss                 #
+#######################################
+04

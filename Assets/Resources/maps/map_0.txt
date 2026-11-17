@@ -1,0 +1,18 @@
+Classic: 2
+##################
+#          2     #
+#      r  r      #
+#    r  bb  r    #
+# bbbrsbbbbsrbbb #
+#    ssssss      #
+#                #
+#wwwwwww  wwwwwww#
+#wwwwwww  wwwwwww#
+#                #
+#      ssssss    #
+# bbbrsbbbbsrbbb #
+#    r  bb  r    #
+#      r  r      #
+#     1          #
+##################
+26

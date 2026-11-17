@@ -1,0 +1,22 @@
+Maze: 2
+########################
+#        r             #
+#   rrrrrr   rss2bbbbb #
+#ssb     rrbbbsbr    r #
+#ssb       b    r  r r #
+#srrrr  r       r  rrr #
+#      r srrs    b     #
+#  rrrr  srrs  r brrr  #
+# b       ssssrssrr    #
+#rrrrrrrrrrssb       r #
+# r       bssrrrrrrrrrr#
+#    rrssrssss       b #
+#  rrrb r  srrs  rrrr  #
+#     b    srrs r      #
+# rrr  r       r  rrrrs#
+# r r  r    b       bss#
+# r    rbsbbbrr     bss#
+# bbbbb1ssr   rrrrrr   #
+#             r        #
+########################
+04
