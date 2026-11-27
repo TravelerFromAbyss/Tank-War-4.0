@@ -11,7 +11,8 @@ public class GameRunningScript : MonoBehaviour
     {
         "HP+", 
         "Shell+",
-        "Mine+"
+        "Mine+",
+        "Double"
     };
     
     // Interactions

@@ -170,6 +170,7 @@ MonoBehaviour:
   - HP+
   - Shell+
   - Mine+
+  - Double
   mapManager: {fileID: 547741229}
   gameInit: {fileID: 498957371}
   pickupPrefs: []

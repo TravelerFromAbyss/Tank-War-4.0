@@ -37,6 +37,11 @@ namespace States
             ;
         }
         
+        public void EnsureRemainingDuration(float minimum)
+        {
+            _timer = Mathf.Max(_timer, minimum);
+        }
+
         public float Tick(float deltaTime)
         {
             _timer -= deltaTime;

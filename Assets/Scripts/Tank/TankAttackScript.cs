@@ -110,22 +110,21 @@ namespace Tank
         private void SpawnShell(float dirAngle, ShootContext ctx)
         {
             var num = ctx.multiShoot;
+            var rotation = Quaternion.Euler(0, 0, dirAngle);
+            var lateral = rotation * Vector3.up;
+            var center = transform.position + fireOffset;
 
             for (var i = 0; i < num; i++)
             {
-                Vector2 t = Quaternion.Euler(0, 0, dirAngle) * Vector2.right;
-                var right = new Vector3(-t.y, t.x, 0);
-                var spacingOffset = right * (i - 0.5f * (num - 1)) * muliShotSpacing;
-
-                var bullet1 = Instantiate(bullet, transform.position + fireOffset + spacingOffset,
-                    Quaternion.Euler(0, 0, dirAngle));
-                bullet1.GetComponent<BulletScript>()
+                var spacingOffset = lateral * (i - 0.5f * (num - 1)) * muliShotSpacing;
+                var shell = Instantiate(bullet, center + spacingOffset, rotation);
+                shell.GetComponent<BulletScript>()
                     .Initialize(tank, _tankMove.rigidBody.velocity, dirAngle);
-                
-                turret.Recoil(fireDelay - 0.1f, new Vector3(Mathf.Cos(dirAngle * Mathf.Deg2Rad),  Mathf.Sin(dirAngle * Mathf.Deg2Rad) * 4.0f / 5, 0.0f));
             }
-            
-            
+
+            var angleInRadians = dirAngle * Mathf.Deg2Rad;
+            var recoilDirection = new Vector3(Mathf.Cos(angleInRadians), Mathf.Sin(angleInRadians) * 4f / 5f, 0f);
+            turret.Recoil(fireDelay - 0.1f, recoilDirection);
         }
 
         // ReSharper disable Unity.PerformanceAnalysis
