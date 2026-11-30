@@ -110,12 +110,27 @@ namespace Tank
         }
 
         // Game Interactions
-        public void TakeDamage(float damage, Vector3 pos, bool crit, string type)
+        public void TakeDamage(float damage, Vector3 pos, bool crit, string type,
+            TankScript attacker = null, float vampireRation = 0f)
         {
+            if (hp <= 0f) return;
+            var hpBefore = hp;
             hp -= damage * (20f / (20f + GetDef()));
+            var hpLost = hpBefore - Mathf.Max(0f, hp);
+            if (AllowsLifeSteal(type) && hpLost > 0f && vampireRation > 0f &&
+                attacker != null && attacker != this && attacker.hp > 0f)
+            {
+                var recovery = Mathf.Min(hpLost * vampireRation, attacker.GetMaxHp() - attacker.hp);
+                if (recovery > 0f) attacker.HpRecover(recovery);
+            }
             Effects.DamagePopup.Create(pos, damage, crit, type);
             StartCoroutine(FlashEffect());
             if (hp <= 0) Defeated();
+        }
+
+        private static bool AllowsLifeSteal(string type)
+        {
+            return type == "bullet";
         }
 
         public void HpRecover(float hpAdd)

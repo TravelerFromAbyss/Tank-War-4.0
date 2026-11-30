@@ -114,17 +114,34 @@ namespace Tank
             var lateral = rotation * Vector3.up;
             var center = transform.position + fireOffset;
 
+            var target = ctx.tracing ? FindTracingTarget(center) : null;
+
             for (var i = 0; i < num; i++)
             {
                 var spacingOffset = lateral * (i - 0.5f * (num - 1)) * muliShotSpacing;
                 var shell = Instantiate(bullet, center + spacingOffset, rotation);
                 shell.GetComponent<BulletScript>()
-                    .Initialize(tank, _tankMove.rigidBody.velocity, dirAngle);
+                    .Initialize(tank, _tankMove.rigidBody.velocity, dirAngle, target, ctx.vampireRation);
             }
 
             var angleInRadians = dirAngle * Mathf.Deg2Rad;
             var recoilDirection = new Vector3(Mathf.Cos(angleInRadians), Mathf.Sin(angleInRadians) * 4f / 5f, 0f);
             turret.Recoil(fireDelay - 0.1f, recoilDirection);
+        }
+
+        private Transform FindTracingTarget(Vector2 origin)
+        {
+            Transform closest = null;
+            var bestDistance = float.PositiveInfinity;
+            foreach (var candidate in FindObjectsOfType<TankScript>())
+            {
+                if (candidate.gameObject == tank || candidate.hp <= 0f) continue;
+                var distance = ((Vector2)candidate.transform.position - origin).sqrMagnitude;
+                if (distance >= bestDistance) continue;
+                bestDistance = distance;
+                closest = candidate.transform;
+            }
+            return closest;
         }
 
         // ReSharper disable Unity.PerformanceAnalysis

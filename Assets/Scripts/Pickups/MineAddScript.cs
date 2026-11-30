@@ -8,7 +8,7 @@ namespace Pickups
         public int mnAdd = 1;
         
         public new static float Tau0 = 30f;
-        public new static int NMax = 8, Num = 0;
+        public new static int NMax = 5, Num = 0;
         
         protected override void PickUpEffect(GameObject tank)
         {

@@ -10,6 +10,9 @@ public class BulletScript : MonoBehaviour
     private Vector2 _initialVelocity, _thrust;
     private float _resistanceCo, _theta;
     private bool _isThrusting;
+    private Transform _tracingTarget;
+    private float _vampireRation;
+    private bool _exploded;
     public float colliderRelativeXOffset;
     public float colliderAbsoluteYOffset;
     
@@ -60,6 +63,9 @@ public class BulletScript : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (_tracingTarget != null)
+            SteerTowardsTarget();
+
         var reducedTheta = Mathf.Atan2(Mathf.Sin(_theta * Mathf.Deg2Rad) * 4.0f / 5, Mathf.Cos(_theta * Mathf.Deg2Rad));
         _thrust = (new Vector2(Mathf.Cos(reducedTheta), Mathf.Sin(reducedTheta))) * (_isThrusting ? thrustMag: 0.0f);
         
@@ -69,8 +75,29 @@ public class BulletScript : MonoBehaviour
         rigidBody.AddForce(_thrust + resistance);
     }
 
+    private void SteerTowardsTarget()
+    {
+        var offset = (Vector2)_tracingTarget.position - rigidBody.position;
+        var velocity = rigidBody.velocity;
+        if (offset.sqrMagnitude < 0.000001f || velocity.sqrMagnitude < 0.000001f) return;
+
+        var heading = Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg;
+        var desired = Mathf.Atan2(offset.y, offset.x) * Mathf.Rad2Deg;
+        var angleDifference = Mathf.DeltaAngle(heading, desired);
+        if (Mathf.Abs(angleDifference) > 60f) return;
+        var angle = heading + angleDifference * 0.05f;
+        var radians = angle * Mathf.Deg2Rad;
+        var direction = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
+        rigidBody.velocity = direction * velocity.magnitude;
+
+        // Convert world heading back to the angle used by the projected thrust and sprite.
+        _theta = Mathf.Atan2(direction.y * 5f / 4f, direction.x) * Mathf.Rad2Deg;
+    }
+
     private void OnTriggerEnter2D(Collider2D otherCollider)
     {
+        if (_exploded) return;
+
         if (otherCollider.CompareTag("Edge"))
         {
             Explode();
@@ -88,10 +115,15 @@ public class BulletScript : MonoBehaviour
             var tank =  otherCollider.gameObject;
             if (tank == creator) return;
             
-            bulletCollider.isTrigger = false;
-            var (damage, crit) = creator.GetComponent<Tank.TankScript>().GetDamage("bullet");
+            if (creator == null)
+            {
+                Explode();
+                return;
+            }
+            var attacker = creator.GetComponent<Tank.TankScript>();
+            var (damage, crit) = attacker.GetDamage("bullet");
             damage *= (rigidBody.velocity - tank.GetComponent<Rigidbody2D>().velocity).magnitude / vDesired * 1.1f;
-            tank.GetComponent<Tank.TankScript>().TakeDamage(damage, transform.position, crit, "bullet");
+            tank.GetComponent<Tank.TankScript>().TakeDamage(damage, transform.position, crit, "bullet", attacker, _vampireRation);
             Explode();
         }
 
@@ -103,8 +135,10 @@ public class BulletScript : MonoBehaviour
         }
     }
     
-    public void Initialize(GameObject tank, Vector2 initVelocity, float angle)
+    public void Initialize(GameObject tank, Vector2 initVelocity, float angle, Transform tracingTarget = null, float vampireRation = 0f)
     {
+        _tracingTarget = tracingTarget;
+        _vampireRation = vampireRation;
         creator = tank;
         _initialVelocity = initVelocity;
         _theta = angle;
@@ -121,6 +155,9 @@ public class BulletScript : MonoBehaviour
 
     private void Explode()
     {
+        _exploded = true;
+        bulletCollider.enabled = false;
+        _tracingTarget = null;
         _isThrusting = false;
         rigidBody.velocity = Vector2.zero;
         spriteRenderer.enabled = false;

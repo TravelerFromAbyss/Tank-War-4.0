@@ -12,7 +12,9 @@ public class GameRunningScript : MonoBehaviour
         "HP+", 
         "Shell+",
         "Mine+",
-        "Double"
+        "Double",
+        "Tracing",
+        "Vampire"
     };
     
     // Interactions

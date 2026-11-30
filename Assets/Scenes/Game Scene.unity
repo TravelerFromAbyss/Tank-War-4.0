@@ -171,6 +171,8 @@ MonoBehaviour:
   - Shell+
   - Mine+
   - Double
+  - Tracing
+  - Vampire
   mapManager: {fileID: 547741229}
   gameInit: {fileID: 498957371}
   pickupPrefs: []
