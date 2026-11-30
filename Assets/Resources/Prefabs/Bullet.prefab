@@ -19601,6 +19601,7 @@ MonoBehaviour:
   thrustDelay: 0.4
   colliderRelativeXOffset: 0.01047266
   colliderAbsoluteYOffset: -0.12
+  vampireSprite: {fileID: 21300000, guid: c7c4ba89a916e4449abc8cf3afee9d0f, type: 3}
   creator: {fileID: 0}
   thrustParticles: {fileID: 2231511650561246590}
   explosion: {fileID: 8025986767544743927}

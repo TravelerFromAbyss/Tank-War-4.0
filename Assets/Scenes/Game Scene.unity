@@ -326,7 +326,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62e83c45855812d47948d09a1ce397dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  selectedMap: 0
+  selectedMap: 2
   playerNum: 0
   playerPositions: []
   playerInitDirections: 

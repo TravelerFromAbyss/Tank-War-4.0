@@ -120,8 +120,8 @@ namespace Tank
             if (AllowsLifeSteal(type) && hpLost > 0f && vampireRation > 0f &&
                 attacker != null && attacker != this && attacker.hp > 0f)
             {
-                var recovery = Mathf.Min(hpLost * vampireRation, attacker.GetMaxHp() - attacker.hp);
-                if (recovery > 0f) attacker.HpRecover(recovery);
+                var recovery = hpLost * vampireRation;
+                attacker.HpRecover(recovery);
             }
             Effects.DamagePopup.Create(pos, damage, crit, type);
             StartCoroutine(FlashEffect());

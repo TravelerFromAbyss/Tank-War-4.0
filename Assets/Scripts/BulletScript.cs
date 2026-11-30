@@ -15,6 +15,7 @@ public class BulletScript : MonoBehaviour
     private bool _exploded;
     public float colliderRelativeXOffset;
     public float colliderAbsoluteYOffset;
+    [SerializeField] private Sprite vampireSprite;
     
     // Interactions
     [HideInInspector] public GameObject creator;
@@ -142,6 +143,10 @@ public class BulletScript : MonoBehaviour
         creator = tank;
         _initialVelocity = initVelocity;
         _theta = angle;
+        if (_vampireRation > 0f && vampireSprite != null)
+        {
+            spriteRenderer.sprite = vampireSprite;
+        }
     }
     
     private void ApplyThrust()

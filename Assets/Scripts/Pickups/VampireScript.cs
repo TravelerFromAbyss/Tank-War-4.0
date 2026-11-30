@@ -5,8 +5,8 @@ namespace Pickups
 {
     public class VampireScript : Pickups
     {
-        public new static float Tau0 = 45f;
-        public new static int NMax = 4, Num = 0;
+        public new static float Tau0 = 30f;
+        public new static int NMax = 6, Num = 0;
 
         [SerializeField, Min(0.01f)] private float duration = 40f;
 
